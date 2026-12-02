@@ -181,7 +181,7 @@ export const ko = {
     waferBarcodeRequired: "웨이퍼는 바코드를 생성하거나 스캔해야 입고할 수 있습니다. [생성] 버튼으로 새 바코드를 만드세요.",
     purityLabel: "순도 (%)",
     purityRequired: "순도를 입력해주세요.",
-    purityInvalid: "순도는 0 초과 100 이하, 소수점 셋째 자리까지 입력해주세요.",
+    purityInvalid: "순도는 0 초과 100 이하, 소수점 열째 자리까지 입력해주세요.",
     barcodeReadonlyLabel: "바코드",
     noBarcodeLinked: "연결된 바코드 없음",
     printLabel: "라벨 출력",

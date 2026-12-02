@@ -15,7 +15,7 @@ import DatePicker from "@/components/DatePicker";
 import { normalizeBarcodeInput } from "@/lib/barcodeUtils";
 import { TargetPhoto } from "@/lib/targetPhotoTypes";
 import TargetPhotoGallery from "@/components/TargetPhotoGallery";
-import { formatPurity, parsePuritySearch } from "@/lib/targetPurity";
+import { formatPurity, parsePuritySearch, purityToText } from "@/lib/targetPurity";
 
 type TargetSearchType = "바코드" | "품목코드" | "품목명" | "순도";
 
@@ -573,7 +573,7 @@ export default function TargetUsagePage() {
         if (searchType === "순도") {
           const purity = parsePuritySearch(code);
           if (purity == null) { setSearchError(t.tx.purityInvalid); return; }
-          params.set("purity", String(purity));
+          params.set("purity", purityToText(purity)); // String() 은 0.000001 미만을 지수 표기로 보내 서버 검증에 걸린다
         }
         const res = await fetch(`/api/targets?${params}`);
         const data = await res.json();

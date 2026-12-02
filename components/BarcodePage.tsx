@@ -9,7 +9,7 @@ import { buildSheet, exportXLSXSheets } from "@/lib/xlsxUtils";
 import type { XlsxColumn } from "@/lib/xlsxUtils";
 import { kstToday } from "@/lib/kst";
 import BarcodeLabelModal from "@/components/BarcodeLabelModal";
-import { TARGET_CATEGORY, formatPurity } from "@/lib/targetPurity";
+import { TARGET_CATEGORY, formatPurity, purityNumFmt } from "@/lib/targetPurity";
 
 interface BarcodeItem {
   id: number; code: string; itemCode: string; itemName: string;
@@ -76,7 +76,7 @@ export default function BarcodePage() {
       { header: "품목명",   value: b => b.itemName },
       { header: "품목군",   value: b => b.category },
       { header: "타겟ID",   value: b => b.targetUnitId ? formatTargetUnitId(b.targetUnitId) : "-" },
-      { header: "순도(%)",  value: b => b.category === TARGET_CATEGORY && b.purity != null ? b.purity : "-" },
+      { header: "순도(%)",  value: b => b.category === TARGET_CATEGORY && b.purity != null ? b.purity : "-", numFmt: purityNumFmt },
       { header: "활성여부", value: b => b.isActive === "Y" ? t.barcode.active : t.barcode.inactive },
       { header: "메모",     value: b => b.memo ?? "" },
     ];

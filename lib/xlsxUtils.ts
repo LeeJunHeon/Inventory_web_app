@@ -2,19 +2,22 @@ import * as XLSX from "xlsx";
 
 export type XlsxCell = string | number | null | undefined;
 
+/** 숫자 셀 표시 형식 — 열 전체에 같은 형식(예: "0.000"), 또는 셀 값마다 형식을 정하는 함수 */
+export type XlsxNumFmt = string | ((value: number) => string);
+
 export interface XlsxSheet {
   name: string;
   headers: string[];
   rows: XlsxCell[][];
   /** numFmts[i]: i번째 열 숫자 셀의 표시 형식 (예: "0.000") */
-  numFmts?: (string | undefined)[];
+  numFmts?: (XlsxNumFmt | undefined)[];
 }
 
 /** 열 정의 — 헤더·값·숫자 형식을 한 곳에 둬 열 위치가 어긋나지 않게 한다 */
 export interface XlsxColumn<T> {
   header: string;
   value: (row: T) => XlsxCell;
-  numFmt?: string;
+  numFmt?: XlsxNumFmt;
 }
 
 /** 열 정의 배열로 headers/rows/numFmts 를 한 번에 만든다 */
@@ -43,7 +46,7 @@ function buildWorksheet({ headers, rows, numFmts }: XlsxSheet): XLSX.WorkSheet {
     if (!fmt) return;
     for (let ri = 1; ri < data.length; ri++) {
       const cell = ws[XLSX.utils.encode_cell({ r: ri, c: ci })] as XLSX.CellObject | undefined;
-      if (cell && cell.t === "n") cell.z = fmt;
+      if (cell && cell.t === "n") cell.z = typeof fmt === "function" ? fmt(cell.v as number) : fmt;
     }
   });
   return ws;

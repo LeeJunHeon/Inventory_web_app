@@ -6,6 +6,7 @@ import CsvButton from "@/components/CsvButton";
 import { buildSheet } from "@/lib/xlsxUtils";
 import type { XlsxColumn, XlsxSheet } from "@/lib/xlsxUtils";
 import { formatKstDateTime } from "@/lib/kst";
+import { formatPurity, purityNumFmt } from "@/lib/targetPurity";
 
 export interface TargetItem {
   id: number;
@@ -54,7 +55,7 @@ export function buildUnitSheet(variant: "target" | "ald", items: TargetItem[]): 
     { header: "현재 위치",     value: t => t.locationName || "-" },
     { header: "입고일",        value: t => t.inboundDate || "-" },
     ...(!isAld ? [
-      { header: "순도(%)",       value: (t: TargetItem) => t.purity ?? "-" },
+      { header: "순도(%)",       value: (t: TargetItem) => t.purity ?? "-", numFmt: purityNumFmt },
       { header: "Copper",        value: (t: TargetItem) => t.hasCopper === "Y" ? "있음" : t.hasCopper === "N" ? "없음" : "-" },
       { header: "Cu 두께(inch)", value: (t: TargetItem) => t.copperThickness ?? "-" },
     ] : []),
@@ -168,7 +169,7 @@ export default function TargetStatusSection({
                       <td className="px-5 py-3 text-xs text-gray-500">{t.inboundDate || "-"}</td>
                       {!isAld && (
                         <>
-                          <td className="px-5 py-3 text-sm text-gray-600">{t.purity != null ? `${t.purity}%` : "-"}</td>
+                          <td className="px-5 py-3 text-sm text-gray-600">{t.purity != null ? formatPurity(t.purity) : "-"}</td>
                           <td className="px-5 py-3 text-sm text-gray-600">{t.hasCopper === "Y" ? "있음" : t.hasCopper === "N" ? "없음" : "-"}</td>
                           <td className="px-5 py-3 text-sm text-gray-600">{t.copperThickness != null ? `${t.copperThickness}"` : "-"}</td>
                         </>
@@ -197,7 +198,7 @@ export default function TargetStatusSection({
                     <span>{t.latestWeight != null ? `${t.latestWeight.toFixed(3)}g` : "미측정"}</span>
                     <span>{t.locationName || "-"}</span>
                     <span>{t.inboundDate || "-"}</span>
-                    {!isAld && <span>{t.purity != null ? `순도 ${t.purity}%` : "-"}</span>}
+                    {!isAld && <span>{t.purity != null ? `순도 ${formatPurity(t.purity)}` : "-"}</span>}
                     {!isAld && <span>{t.hasCopper === "Y" ? "Cu 있음" : t.hasCopper === "N" ? "Cu 없음" : "-"}</span>}
                     {!isAld && <span>{t.copperThickness != null ? `Cu두께 ${t.copperThickness}"` : "-"}</span>}
                   </div>

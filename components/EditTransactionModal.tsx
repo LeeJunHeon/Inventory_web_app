@@ -5,7 +5,7 @@ import { InventoryItem, TYPE_COLORS } from "@/lib/data";
 import { useT } from "@/lib/i18n";
 import InboundSelectModal, { InboundTx } from "@/components/InboundSelectModal";
 import BarcodeLabelModal from "@/components/BarcodeLabelModal";
-import { TARGET_CATEGORY, PURITY_REQUIRED_ERROR, formatPurity, isPurityEmpty, validateTargetPurity } from "@/lib/targetPurity";
+import { TARGET_CATEGORY, PURITY_REQUIRED_ERROR, formatPurity, isPurityEmpty, purityToText, validateTargetPurity } from "@/lib/targetPurity";
 
 interface LocationOption { id: number; name: string; }
 
@@ -44,7 +44,8 @@ export default function EditTransactionModal({ item, isEmployee = false, onClose
   const [memo, setMemo]           = useState(item.memo);
   // 순도: 타겟 입고 전표이고 실물(target_unit)이 연결된 경우만 수정 가능. 비워 두면 바꾸지 않는다.
   const canEditPurity = item.type === "입고" && item.category === TARGET_CATEGORY && item.targetUnitId != null;
-  const [purity, setPurity]       = useState(item.purity != null ? String(item.purity) : "");
+  // 0.000001 미만 순도도 지수 표기("1e-7") 없이 넣어야 그대로 저장할 때 형식 오류가 나지 않는다
+  const [purity, setPurity]       = useState(item.purity != null ? purityToText(item.purity) : "");
   const [locationId, setLocationId]           = useState<number>(item.locationId ?? 1);
   const [locationOptions, setLocationOptions] = useState<LocationOption[]>([]);
   const [refTxNo, setRefTxNo]                 = useState<string | null>(item.refTxNo ?? null);
@@ -195,7 +196,7 @@ export default function EditTransactionModal({ item, isEmployee = false, onClose
           {canEditPurity && (
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-1">{t.tx.purityLabel}</label>
-              <input type="number" step="0.001" min="0" max="100" value={purity}
+              <input type="number" step="any" inputMode="decimal" min="0" max="100" value={purity}
                 onChange={e => setPurity(e.target.value)}
                 className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
             </div>

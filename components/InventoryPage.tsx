@@ -12,7 +12,7 @@ import { useT } from "@/lib/i18n";
 import { buildSheet, exportXLSXSheets } from "@/lib/xlsxUtils";
 import type { XlsxColumn } from "@/lib/xlsxUtils";
 import { formatKstDateTime, kstToday } from "@/lib/kst";
-import { TARGET_CATEGORY, formatPurity } from "@/lib/targetPurity";
+import { TARGET_CATEGORY, formatPurity, purityNumFmt } from "@/lib/targetPurity";
 
 interface LocationOption { id: number; name: string; }
 interface BlockedDeleteInfo {
@@ -235,7 +235,7 @@ export default function InventoryPage({
         { header: h.category,    value: i => i.category },
         { header: h.code,        value: i => i.code },
         { header: h.name,        value: i => i.name },
-        { header: h.purity,      value: i => i.category === TARGET_CATEGORY && i.purity != null ? i.purity : "" },
+        { header: h.purity,      value: i => i.category === TARGET_CATEGORY && i.purity != null ? i.purity : "", numFmt: purityNumFmt },
         { header: h.qty,         value: i => i.qty },
         { header: h.price,       value: i => i.price,                      money: true },
         { header: h.amount,      value: i => i.amount,                     money: true },

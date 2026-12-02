@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { TARGET_CATEGORY } from "@/lib/targetPurity";
+import { TARGET_CATEGORY, purityToText } from "@/lib/targetPurity";
 
 /**
  * activity_log.detail 스냅샷 생성 헬퍼.
@@ -32,7 +32,7 @@ type TxSnapshot = {
 export function formatInventoryTxDetail(tx: TxSnapshot): string {
   const purity =
     tx.txType === "입고" && tx.item?.category?.name === TARGET_CATEGORY && tx.targetUnit?.purity != null
-      ? `순도:${Number(tx.targetUnit.purity)}%` : null;
+      ? `순도:${purityToText(Number(tx.targetUnit.purity))}%` : null;
   return join([
     `[${tx.txType}] ${tx.item?.name ?? "-"}(${tx.item?.code ?? "-"}) × ${tx.qty}`,
     purity,

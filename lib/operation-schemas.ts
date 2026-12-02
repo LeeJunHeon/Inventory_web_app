@@ -171,7 +171,7 @@ export const OPERATION_SCHEMAS: OperationSchema[] = [
       { name: "itemId",     label: "품목(타겟)", type: "id_ref", required: true, lookup: "search_items" },
       { name: "locationId", label: "위치",       type: "id_ref", required: true, lookup: "list_locations" },
       { name: "purity",     label: "순도(%)",    type: "number", required: true,
-        validation: "0 초과 100 이하 숫자(%), 예: 99.99. 추측하지 말고 반드시 사용자에게 받는다" },
+        validation: "0 초과 100 이하 숫자(%), 소수점 10자리까지, 예: 99.99. 추측하지 말고 반드시 사용자에게 받는다" },
       { name: "memo",       label: "비고",       type: "text",   required: false },
       { name: "barcodeId",  label: "바코드",     type: "barcode", required: true, auto: "system_generate" },
       { name: "txDate",     label: "입고일",     type: "date",   required: true, auto: "today" },

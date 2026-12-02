@@ -7,7 +7,7 @@ import { buildInventoryTxDetail, formatInventoryTxDetail, inventoryTxHeader } fr
 import { LOT_CONSUME_TYPES, MOVE_IN, MOVE_OUT, recordAutoTransition, resolveAutoTransitionRevert } from "@/lib/txTypes";
 import { kstTodayDbDate } from "@/lib/kst";
 import {
-  TARGET_CATEGORY, formatPurity, isPurityEmpty, parsePuritySearch, txUnitId, txUnitPurity, validateTargetPurity,
+  TARGET_CATEGORY, formatPurity, isPurityEmpty, parsePuritySearch, purityToText, txUnitId, txUnitPurity, validateTargetPurity,
 } from "@/lib/targetPurity";
 
 
@@ -1257,8 +1257,8 @@ export async function PUT(request: NextRequest) {
         const afterBarcode = await prisma.barcode.findUnique({ where: { id: Number(body.barcodeId) } });
         _changes.push(`바코드: ${before.barcode?.code ?? "-"} → ${afterBarcode?.code ?? String(body.barcodeId)}`);
       }
-      if (purityChanged)
-        _changes.push(`순도: ${beforePurity ?? "-"} → ${nextPurity}`);
+      if (purityChanged && nextPurity != null)
+        _changes.push(`순도: ${beforePurity != null ? purityToText(beforePurity) : "-"} → ${purityToText(nextPurity)}`);
     }
     const _detail = _changes.length > 0
       ? `${inventoryTxHeader(before)} ${_changes.join(" | ")}`

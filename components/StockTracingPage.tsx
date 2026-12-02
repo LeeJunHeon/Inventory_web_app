@@ -10,7 +10,7 @@ import { STOCK_PLUS_TYPES, MOVE_IN, MOVE_OUT } from "@/lib/txTypeConstants";
 import { buildSheet, exportXLSXSheets } from "@/lib/xlsxUtils";
 import type { XlsxColumn } from "@/lib/xlsxUtils";
 import { kstToday } from "@/lib/kst";
-import { barcodeWithPurity, formatPurity } from "@/lib/targetPurity";
+import { barcodeWithPurity, formatPurity, purityNumFmt } from "@/lib/targetPurity";
 
 interface BarcodeInfo  { id: number; code: string; isActive: string; purity?: number | null; }
 interface TxCount      { inbound: number; outbound: number; disburse: number; using?: number; disposal?: number; moveIn?: number; moveOut?: number; }
@@ -78,7 +78,7 @@ export default function StockTracingPage() {
       { header: t.tracing.detailCurrency,  value: tx => tx.currency,         money: true },
       { header: t.tracing.detailLocation,  value: tx => tx.locationName || "" },
       { header: t.tracing.detailBarcode,   value: tx => tx.barcodeCode || "" },
-      { header: t.tracing.xlsxPurity,      value: tx => tx.purity ?? "" },
+      { header: t.tracing.xlsxPurity,      value: tx => tx.purity ?? "", numFmt: purityNumFmt },
       { header: t.tracing.detailManager,   value: tx => tx.userName || "" },
       { header: t.tracing.detailMemo,      value: tx => tx.memo || "" },
     ];
