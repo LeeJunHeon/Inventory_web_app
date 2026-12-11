@@ -10,8 +10,10 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - /volume1/docker/inventory-web/DB:/DB:ro
+    # 사내망에 열지 않는다 — NAS 내부(127.0.0.1)에서만. 쓰는 곳은 hr-poller(network_mode: host)와 관리자 SSH 터널뿐,
+    # 앱들은 컨테이너 이름(inventory-web-postgres:5432 / postgres:5432)으로 붙는다
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     networks:
       - internal
       - vanam-db-net

@@ -5,7 +5,9 @@
  * (입고 기준 매칭은 133그룹 중 0건 일치 — 근거는 Obsidian Target_Photo_Design.md)
  *
  * 실행 (노트북 PowerShell):
- *   $env:LEGACY_DB_URL="postgresql://USER:PASS@NAS_IP:5433/inventory"
+ *   DB 포트는 NAS 내부(127.0.0.1:5433)에만 열려 있으므로 SSH 터널을 먼저 연다(다른 창에서 유지):
+ *     ssh -p 22222 -N -L 5433:127.0.0.1:5433 <NAS 관리자 계정>@192.168.0.210
+ *   $env:LEGACY_DB_URL="postgresql://USER:PASS@localhost:5433/inventory"
  *   npx tsx scripts/import-legacy-photos.ts --root "\\VanaM_NAS\VanaM_Sputter\Target images" --year 2026 --dry-run
  *
  * 옵션:
