@@ -47,6 +47,8 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+> 운영(NAS): 사내 접속은 http://192.168.0.210:8080/inventory 또는 https://vanam.synology.me/inventory 로 한다. NAS 의 3000 포트는 127.0.0.1 에만 열려 있어 NAS 내부에서만 localhost:3000 으로 접속된다.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
