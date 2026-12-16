@@ -5,7 +5,6 @@ import { signOut } from "next-auth/react";
 import { Home, Package, BarChart3, Clock, Target, QrCode, Users, LogOut, X, Layers, Building2, Search, FileText, Droplet, ArrowLeft } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { MENUS, canViewPage, type MenuIconName, type PageId, type TabPerms } from "@/lib/menus";
-import ThemeToggle from "@/components/ThemeToggle";
 
 export type { PageId } from "@/lib/menus";
 
@@ -174,9 +173,6 @@ export default function Sidebar({
             >
               <LogOut size={16} />
             </button>
-          </div>
-          <div className="px-3 pt-1">
-            <ThemeToggle className="w-full" />
           </div>
         </div>
       </aside>
