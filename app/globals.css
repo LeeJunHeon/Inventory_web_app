@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* 다크 모드 색 표 (밝은 화면은 원래 색 그대로) */
+@import "./theme.css";
 
 /* 스크롤바 스타일 */
 ::-webkit-scrollbar {
@@ -9,11 +11,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
+  background: light-dark(#d1d5db, #464c55);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
+  background: light-dark(#9ca3af, #5a616b);
 }
 
 /* 테이블 행 호버 효과 */
@@ -40,4 +42,10 @@
   .print-label .label-code { font-size: 9pt; font-weight: bold; }
   .print-label .label-name { font-size: 7pt; color: #333; }
   .print-label .label-item { font-size: 6pt; color: #666; }
+}
+
+/* 화면 코드의 style 에 적힌 색: 밝은 화면은 원래 값, 어두운 화면 값은 theme.css 와 같은 규칙 */
+:root {
+  --ui-blue-50: light-dark(#eff6ff, #1f2a3e);
+  --ui-text-blue-500: light-dark(#3b82f6, #51a2ff);
 }

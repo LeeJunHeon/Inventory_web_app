@@ -5,6 +5,7 @@ import { signOut } from "next-auth/react";
 import { Home, Package, BarChart3, Clock, Target, QrCode, Users, LogOut, X, Layers, Building2, Search, FileText, Droplet, ArrowLeft } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { MENUS, canViewPage, type MenuIconName, type PageId, type TabPerms } from "@/lib/menus";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export type { PageId } from "@/lib/menus";
 
@@ -131,8 +132,8 @@ export default function Sidebar({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               {/* 포털 lib/portal-apps.ts 와 같은 값(아이콘·iconBgColor·iconColor, 32px 상자·아이콘 16px·strokeWidth 1.8) — 바꿀 때 같이 바꿀 것 */}
-              <div className="w-8 h-8 bg-[#eff6ff] rounded-lg flex items-center justify-center">
-                <Package size={16} color="#3b82f6" strokeWidth={1.8} />
+              <div className="w-8 h-8 bg-[var(--ui-blue-50)] rounded-lg flex items-center justify-center">
+                <Package size={16} style={{ color: "var(--ui-text-blue-500)" }} strokeWidth={1.8} />
               </div>
               <div>
                 <h1 className="text-sm font-bold text-gray-900">{t.nav.inventorySystem}</h1>
@@ -173,6 +174,9 @@ export default function Sidebar({
             >
               <LogOut size={16} />
             </button>
+          </div>
+          <div className="px-3 pt-1">
+            <ThemeToggle className="w-full" />
           </div>
         </div>
       </aside>
