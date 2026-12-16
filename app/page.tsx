@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { Menu, Bell, Lock, Globe } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 import Sidebar, { PageId } from "@/components/Sidebar";
 import DashboardPage    from "@/components/DashboardPage";
 import InventoryPage    from "@/components/InventoryPage";
@@ -197,6 +198,7 @@ export default function Home() {
             </span>
           </div>
           <div className="flex items-center gap-2 relative">
+            <ThemeToggle compact />
             {/* 언어 선택 드롭다운 */}
             <div className="relative">
               <button
