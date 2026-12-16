@@ -198,7 +198,7 @@ export default function Home() {
             </span>
           </div>
           <div className="flex items-center gap-2 relative">
-            <ThemeToggle compact />
+            <ThemeToggle />
             {/* 언어 선택 드롭다운 */}
             <div className="relative">
               <button
